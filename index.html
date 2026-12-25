@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -366,11 +367,13 @@ const tooltipText = document.getElementById('tooltip');
 toggleBtn.innerHTML = savedTheme === 'dark' ? '🌙' : '☀️';
 tooltipText.innerHTML = savedTheme === 'dark' ? 'Modo Claro' : 'Modo Oscuro';
 
-/* ABRIR PDF */
+/* ABRIR PDF EVITANDO LA CACHÉ */
 function abrirPDF(ruta) {
 
     document.getElementById("visorPDF").style.display = "block";
-    document.getElementById("pdfFrame").src = ruta;
+
+    // Generar una URL diferente en cada apertura
+    document.getElementById("pdfFrame").src = ruta + "?v=" + Date.now();
 
 }
 
